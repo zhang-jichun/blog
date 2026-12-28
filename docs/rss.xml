@@ -1,5 +1,30 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Mon, 28 Dec 2026 16:33:39 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>快速选择算法 - 第K大元素</title><link>https://zhang-jichun.github.io/blog/post/kuai-su-xuan-ze-suan-fa-%20-%20-di-K-da-yuan-su.html</link><description>+ www.lintcode.com/problem/5/
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Mon, 28 Dec 2026 16:50:09 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>05_必须熟练掌握的两个排序算法</title><link>https://zhang-jichun.github.io/blog/post/05_-bi-xu-shu-lian-zhang-wo-de-liang-ge-pai-xu-suan-fa.html</link><description>### 快速排序
++ https://zhang-jichun.github.io/blog/post/kuai-su-pai-xu.html
++ 快速排序时间复杂度为O(nlogn)
++ 快排退化：每次分区都极度不平衡，pivot 总是当前子数组的最小值或最大值，导致一边 0 个元素、另一边 n-1 个，递归深度变成 n，每层做 O(n) 的工作，总复杂度 O(n²)
++ 在 left &lt;= right 时仍然能进入循环，是为了确保退出循环时left与right彻底分开，使得后续子快排不会占据相同元素
++ ls[left] &lt; pivot 和 ls[right] &gt; piovt
+    + 如果加上等于，当 pivot 恰好是数组的最小值时，分区会完全失效，递归范围不缩小，直接死循环
+    + 举例 [3, 2, 2] 如果 ls[right] &gt;= pivot，那么 right 会一直走到 -1下标处，导致死循环
+---
+### 归并排序
++ https://zhang-jichun.github.io/blog/post/gui-bing-pai-xu.html
++ 归并排序时间复杂度为O(nlogn)
++ 归并排序的时间复杂度不会退化，缺点是必须引入On的内存空间
++ 辅助内存只开一次即可，作为参数传入辅助函数中
+---
+### 快速选择算法 - 第K大元素
++ https://zhang-jichun.github.io/blog/post/kuai-su-xuan-ze-suan-fa-%20-%20-di-K-da-yuan-su.html
++ 快速选择排序，其解法建立在快速排序的基础上，逐步缩小需要查找的区间
++ 时间复杂度是 On + On/2 + On/4 ... 平均时间复杂度还是On
++ 注意跳出while循环时的两种情况，一种left与right相邻，一种left与right间隔1
+---
+### 快速排序与归并排序的比较
+| 排序法 | 时间复杂度 | 额外空间 | 排序稳定性 |
+| - | - | - | - |
+| 快速排序 | 平均为nlogn | O1 | 不稳定 |
+| 归并排序 | 严格nlogn | On | 稳定 |。</description><guid isPermaLink="true">https://zhang-jichun.github.io/blog/post/05_-bi-xu-shu-lian-zhang-wo-de-liang-ge-pai-xu-suan-fa.html</guid><pubDate>Mon, 28 Dec 2026 16:49:38 +0000</pubDate></item><item><title>快速选择算法 - 第K大元素</title><link>https://zhang-jichun.github.io/blog/post/kuai-su-xuan-ze-suan-fa-%20-%20-di-K-da-yuan-su.html</link><description>+ www.lintcode.com/problem/5/
 + 快速选择排序，其解法建立在快速排序的基础上，逐步缩小需要查找的区间
 + 时间复杂度是 On + On/2 + On/4 ... 平均时间复杂度还是On
 + 注意跳出while循环时的两种情况，一种left与right相邻，一种left与right间隔1
