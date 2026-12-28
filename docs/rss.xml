@@ -1,5 +1,62 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Fri, 27 Nov 2026 09:19:38 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>快速排序</title><link>https://zhang-jichun.github.io/blog/post/kuai-su-pai-xu.html</link><description>+ www.lintcode.com/problem/464/
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Mon, 28 Dec 2026 02:32:50 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>归并排序</title><link>https://zhang-jichun.github.io/blog/post/gui-bing-pai-xu.html</link><description>+ www.lintcode.com/problem/464/
++ 归并排序时间复杂度为O(nlogn)
++ 归并排序的时间复杂度不会退化，缺点是必须引入On的内存空间
++ 辅助内存只开一次即可，作为参数传入辅助函数中
+
+``` python
+from typing import (
+    List,
+)
+
+class Solution:
+    '''
+    @param a: an integer array
+    @return: nothing
+    '''
+    def sort_integers2(self, A: List[int]):
+        if not A or len(A) &lt;= 1:
+            return
+
+        temp = [0] * len(A)  # 传入临时数组，这样数组空间只开辟一次
+        self.merge_sort(A, temp, 0, len(A) - 1)
+        return
+
+    def merge_sort(self, A, temp, left, right):
+        if left &gt;= right:
+            return
+
+        mid = (left + right) // 2
+        self.merge_sort(A, temp, left, mid)
+        self.merge_sort(A, temp, mid + 1, right)
+        self.merge(A, temp, left, mid, right)
+        return
+
+    def merge(self, A, temp, left, mid, right):
+        i, j, k = left, mid + 1, left
+        while i &lt;= mid and j &lt;= right: # 两数组都有剩余元素
+            if A[i] &lt;= A[j]:
+                temp[k] = A[i]
+                i += 1
+                k += 1
+            else: 
+                temp[k] = A[j]
+                j += 1
+                k += 1
+
+        while i &lt;= mid: # 仅左数组有剩余
+            temp[k] = A[i]
+            i += 1
+            k += 1
+
+        while j &lt;= right: # 仅右数组有剩余
+            temp[k] = A[j]
+            j += 1
+            k += 1
+
+        A[left : right + 1] = temp[left : right + 1]
+        return 
+```。</description><guid isPermaLink="true">https://zhang-jichun.github.io/blog/post/gui-bing-pai-xu.html</guid><pubDate>Mon, 28 Dec 2026 02:32:19 +0000</pubDate></item><item><title>快速排序</title><link>https://zhang-jichun.github.io/blog/post/kuai-su-pai-xu.html</link><description>+ www.lintcode.com/problem/464/
 + 快速排序时间复杂度为O(nlogn)
 + 快排退化：每次分区都极度不平衡，pivot 总是当前子数组的最小值或最大值，导致一边 0 个元素、另一边 n-1 个，递归深度变成 n，每层做 O(n) 的工作，总复杂度 O(n²)
 + 在 left &lt;= right 时仍然能进入循环，是为了确保退出循环时left与right彻底分开，使得后续子快排不会占据相同元素
