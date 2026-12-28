@@ -1,5 +1,55 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Mon, 28 Dec 2026 02:32:50 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>归并排序</title><link>https://zhang-jichun.github.io/blog/post/gui-bing-pai-xu.html</link><description>+ www.lintcode.com/problem/464/
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Mon, 28 Dec 2026 16:33:39 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>快速选择算法 - 第K大元素</title><link>https://zhang-jichun.github.io/blog/post/kuai-su-xuan-ze-suan-fa-%20-%20-di-K-da-yuan-su.html</link><description>+ www.lintcode.com/problem/5/
++ 快速选择排序，其解法建立在快速排序的基础上，逐步缩小需要查找的区间
++ 时间复杂度是 On + On/2 + On/4 ... 平均时间复杂度还是On
++ 注意跳出while循环时的两种情况，一种left与right相邻，一种left与right间隔1
+
+``` python
+from typing import (
+    List,
+)
+
+class Solution:
+    '''
+    @param k: An integer
+    @param nums: An array
+    @return: the Kth largest element
+    '''
+    def kth_largest_element(self, k: int, nums: List[int]) -&gt; int:
+        if not nums or k &gt; len(nums):
+            return -1
+
+        target = len(nums) - k # 第k大元素，就是从小到大排序后下标为target的元素
+        return self.quick_select(nums, target, 0, len(nums) - 1)
+
+    def quick_select(self, nums, target, start, end):
+        if start &gt;= end: # 实际可以为 start == end, 此处写法为保险
+            return nums[start]
+
+        mid = (start + end) // 2
+        pivot = nums[mid]
+        left, right = start, end
+
+        while left &lt;= right:
+            while left &lt;= right and nums[left] &lt; pivot: # left指向一个大于等于pivot的数
+                left += 1
+            while left &lt;= right and nums[right] &gt; pivot: # right指向一个小于等于pivot的数
+                right -= 1
+            if left &lt;= right: # 当left == right, 跳出循环是left与right间隔为1
+                nums[left], nums[right] = nums[right], nums[left]
+                left += 1
+                right -= 1
+
+        if target &lt;= right: # target在左区间
+            return self.quick_select(nums, target, start, right)
+        elif target &gt;= left: # target在右区间
+            return self.quick_select(nums, target, left, end)
+        else: 
+            # 如果左右区间都不包含target, 则left, right之间必间隔1，其值即为pivot
+            # return self.quick_select(nums, target, right + 1, left - 1)
+            # 以上写法也可，此时 right + 1 == left - 1 == target
+            return pivot
+```。</description><guid isPermaLink="true">https://zhang-jichun.github.io/blog/post/kuai-su-xuan-ze-suan-fa-%20-%20-di-K-da-yuan-su.html</guid><pubDate>Mon, 28 Dec 2026 16:33:16 +0000</pubDate></item><item><title>归并排序</title><link>https://zhang-jichun.github.io/blog/post/gui-bing-pai-xu.html</link><description>+ www.lintcode.com/problem/464/
 + 归并排序时间复杂度为O(nlogn)
 + 归并排序的时间复杂度不会退化，缺点是必须引入On的内存空间
 + 辅助内存只开一次即可，作为参数传入辅助函数中
