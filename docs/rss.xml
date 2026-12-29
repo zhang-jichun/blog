@@ -1,5 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Mon, 28 Dec 2026 16:50:09 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>05_必须熟练掌握的两个排序算法</title><link>https://zhang-jichun.github.io/blog/post/05_-bi-xu-shu-lian-zhang-wo-de-liang-ge-pai-xu-suan-fa.html</link><description>### 快速排序
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>桃园三结义</title><link>https://zhang-jichun.github.io/blog</link><description>学而时习之，不亦说乎?</description><copyright>桃园三结义</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.com/zhang-jichun/picx-images-hosting/raw/master/blog_imgs/liuguanzhang.lwg93gl88.webp</url><title>avatar</title><link>https://zhang-jichun.github.io/blog</link></image><lastBuildDate>Tue, 29 Dec 2026 09:31:39 +0000</lastBuildDate><managingEditor>桃园三结义</managingEditor><ttl>60</ttl><webMaster>桃园三结义</webMaster><item><title>斐波那契数列</title><link>https://zhang-jichun.github.io/blog/post/fei-bo-na-qi-shu-lie.html</link><description>+ www.lintcode.com/problem/366/
++ 斐波那契数列
+    + 使用 f(n) = f(n-1) + f(n-2)递归
+    + 栈溢出 stack overflow
+    + 递归深度 logN
+    + 深入（递）：把 n-1 作为参数交给下一层，新开一帧，参数、返回值、局部变量都占空间
+    + 回溯（归）：最里层 return → 销毁这层梦境 → 空间释放 → 返回值交给上一层继续算
++ 递归三要素
+    + 递归定义：参数，返回值
+    + 递归拆解：如何把规模n变小
+    + 递归出口：什么时候到尽头，return什么
++ 递推 vs 递归
+    | | 方向 | 典型写法 | 复杂度 |
+    | --- | --- | --- | --- |
+    | **递推**（迭代） | 从前往后：先第 1 个，再第 2 个…… | for 循环，两个变量滚动 | \(O(n)\) 时间，\(O(1)\) 空间 |
+    | **递归** | 从后往前：要 n，先要知道 n-1、n-2 | 函数自己调自己 | \(O(2^n)\) 时间，\(O(n)\) 栈空间 |
++ 像 Fibonacci 这种'顺序明确、能顺着算'的问题，递推（迭代）永远更划算；递归在这里只用于教学演示。</description><guid isPermaLink="true">https://zhang-jichun.github.io/blog/post/fei-bo-na-qi-shu-lie.html</guid><pubDate>Tue, 29 Dec 2026 09:31:15 +0000</pubDate></item><item><title>05_必须熟练掌握的两个排序算法</title><link>https://zhang-jichun.github.io/blog/post/05_-bi-xu-shu-lian-zhang-wo-de-liang-ge-pai-xu-suan-fa.html</link><description>### 快速排序
 + https://zhang-jichun.github.io/blog/post/kuai-su-pai-xu.html
 + 快速排序时间复杂度为O(nlogn)
 + 快排退化：每次分区都极度不平衡，pivot 总是当前子数组的最小值或最大值，导致一边 0 个元素、另一边 n-1 个，递归深度变成 n，每层做 O(n) 的工作，总复杂度 O(n²)
