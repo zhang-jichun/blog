@@ -137,7 +137,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
         <span class="pl-k">while</span> <span class="pl-s1">start</span> <span class="pl-c1">&lt;</span> <span class="pl-s1">end</span>: <span class="pl-c"># 保持"答案一定在 [start, end] 内"</span>
             <span class="pl-c"># 能进入循环，说明 start != end</span>
             <span class="pl-c"># 退出循环时 start == end</span>
-            <span class="pl-c"># 如果存在target, 则最后两个指针夹逼与target的最小index</span>
+            <span class="pl-c"># 如果存在target, 则最后两个指针夹逼于target的最小index</span>
             <span class="pl-s1">mid</span> <span class="pl-c1">=</span> (<span class="pl-s1">start</span> <span class="pl-c1">+</span> <span class="pl-s1">end</span>) <span class="pl-c1">//</span> <span class="pl-c1">2</span>
             <span class="pl-k">if</span> <span class="pl-s1">nums</span>[<span class="pl-s1">mid</span>] <span class="pl-c1">&lt;</span> <span class="pl-s1">target</span>:
                 <span class="pl-s1">start</span> <span class="pl-c1">=</span> <span class="pl-s1">mid</span> <span class="pl-c1">+</span> <span class="pl-c1">1</span>
