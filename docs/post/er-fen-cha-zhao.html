@@ -142,7 +142,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
             <span class="pl-k">if</span> <span class="pl-s1">nums</span>[<span class="pl-s1">mid</span>] <span class="pl-c1">&lt;</span> <span class="pl-s1">target</span>:
                 <span class="pl-s1">start</span> <span class="pl-c1">=</span> <span class="pl-s1">mid</span> <span class="pl-c1">+</span> <span class="pl-c1">1</span>
             <span class="pl-k">elif</span> <span class="pl-s1">nums</span>[<span class="pl-s1">mid</span>] <span class="pl-c1">&gt;</span> <span class="pl-s1">target</span>:
-                <span class="pl-s1">end</span> <span class="pl-c1">=</span> <span class="pl-s1">mid</span>                  
+                <span class="pl-s1">end</span> <span class="pl-c1">=</span> <span class="pl-s1">mid</span> <span class="pl-c1">-</span> <span class="pl-c1">1</span>                 
             <span class="pl-k">elif</span> <span class="pl-s1">nums</span>[<span class="pl-s1">mid</span>] <span class="pl-c1">==</span> <span class="pl-s1">target</span>:
                 <span class="pl-s1">end</span> <span class="pl-c1">=</span> <span class="pl-s1">mid</span>  <span class="pl-c"># 等于也要往左收缩，才能拿到第一个位置</span>
         <span class="pl-k">return</span> <span class="pl-s1">start</span> <span class="pl-k">if</span> <span class="pl-s1">nums</span>[<span class="pl-s1">start</span>] <span class="pl-c1">==</span> <span class="pl-s1">target</span> <span class="pl-k">else</span> <span class="pl-c1">-</span><span class="pl-c1">1</span></pre></div></div>
